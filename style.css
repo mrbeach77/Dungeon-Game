@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow: hidden;
+  background: #0c0c0f;
+  color: #e8e0c8;
+  font-family: "Press Start 2P", "VT323", "Courier New", monospace;
+}
+
+.webgl {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.hud {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-shadow: 0 0 8px #ffeb9e, 0 0 16px #e45b2e;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.hud .title {
+  font-size: 20px;
+  letter-spacing: 2px;
+}
+
+.hud .subtitle {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.hud.locked {
+  opacity: 0.15;
+}
+
+.scanlines {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 2px,
+      rgba(0, 0, 0, 0.05) 2px,
+      rgba(0, 0, 0, 0.05) 4px
+  );
+  mix-blend-mode: multiply;
+}
+
+.vignette {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.55));
+}
+
+@media (max-width: 640px) {
+  .hud .title {
+    font-size: 16px;
+  }
+  .hud .subtitle {
+    font-size: 9px;
+  }
+}

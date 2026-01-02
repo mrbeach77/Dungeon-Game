@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dungeon Run '86</title>
+    <style>
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background: #000;
+        font-family: monospace;
+      }
+      canvas.webgl {
+        display: block;
+        width: 100%;
+        height: 100%;
+        image-rendering: pixelated;
+        background: #000;
+      }
+      .hud {
+        position: fixed;
+        left: 8px;
+        top: 8px;
+        color: #9aff9a;
+        pointer-events: none;
+        text-shadow: 0 1px 0 #000;
+      }
+      .hud .title {
+        font-weight: bold;
+      }
+      .hud .subtitle {
+        font-size: 12px;
+        opacity: 0.8;
+      }
+      .scanlines {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        mix-blend-mode: overlay;
+        background-image: repeating-linear-gradient(
+          rgba(0, 0, 0, 0.06) 0px,
+          rgba(0, 0, 0, 0.06) 1px,
+          transparent 1px,
+          transparent 3px
+        );
+      }
+      .vignette {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(0, 0, 0, 0) 40%,
+          rgba(0, 0, 0, 0.8) 90%
+        );
+      }
+    </style>
+  </head>
+  <body>
+    <canvas class="webgl"></canvas>
+    <div class="hud">
+      <div class="title">Dungeon Run '86</div>
+      <div class="subtitle">
+        Click to look around • WASD move • Space swing • Shift torch block
+      </div>
+    </div>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
